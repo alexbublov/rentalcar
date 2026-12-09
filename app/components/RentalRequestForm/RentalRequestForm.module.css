@@ -1,0 +1,184 @@
+.formCard {
+  padding: 32px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.formHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.formHeading h2 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.formHeading p {
+  color: var(--color-muted);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.bookingForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  position: relative;
+  display: block;
+}
+
+.fieldWithError {
+  padding-bottom: 16px;
+}
+
+.bookingForm input,
+.bookingForm textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  outline: 0;
+  background: var(--color-input);
+  color: var(--color-main);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.bookingForm input:focus,
+.bookingForm textarea:focus {
+  border-color: var(--color-accent);
+}
+
+.bookingForm input {
+  height: 48px;
+  padding: 0 52px 0 20px;
+}
+
+.bookingForm textarea {
+  height: 88px;
+  min-height: 88px;
+  padding: 12px 52px 12px 20px;
+  resize: vertical;
+}
+
+.bookingForm input::placeholder,
+.bookingForm textarea::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+.invalidControl,
+.bookingForm .invalidControl:focus {
+  border-color: #ec383b;
+  background: #ffdfdf;
+}
+
+.floatingLabel {
+  position: absolute;
+  z-index: 1;
+  top: -8px;
+  left: 12px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bookingForm input:not(:placeholder-shown) + .floatingLabel,
+.bookingForm textarea:not(:placeholder-shown) + .floatingLabel,
+.bookingForm input:focus + .floatingLabel,
+.bookingForm textarea:focus + .floatingLabel,
+.fieldWithError .floatingLabel {
+  opacity: 1;
+}
+
+.fieldWithError .floatingLabel {
+  background: #ffdfdf;
+  color: #ec383b;
+}
+
+.errorIcon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+}
+
+.fieldErrorMessage {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  color: #ec383b;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.bookingForm button {
+  min-height: 44px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-accent);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 160ms ease;
+}
+
+.bookingForm button:hover:not(:disabled) {
+  background: #0092b8;
+}
+
+.bookingForm button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.successMessage,
+.errorMessage {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.successMessage {
+  color: #067647;
+}
+
+.errorMessage {
+  color: #b42318;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 760px) {
+  .formCard {
+    padding: 24px;
+  }
+}

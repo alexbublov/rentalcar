@@ -1,0 +1,39 @@
+.main {
+  display: grid;
+  min-height: calc(100vh - 72px);
+  padding: 80px 24px;
+  place-items: start center;
+}
+
+.message {
+  display: grid;
+  width: min(100%, 560px);
+  gap: 16px;
+  padding: 32px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgb(16 24 40 / 8%);
+}
+
+.message h1 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.message p {
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.message a {
+  width: fit-content;
+  padding: 14px 24px;
+  border-radius: 12px;
+  color: #fff;
+  background: var(--color-accent);
+  font-weight: 600;
+}
+
+.message a:hover {
+  background: #008fb3;
+}

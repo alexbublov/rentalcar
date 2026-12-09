@@ -1,0 +1,58 @@
+import Image from "next/image";
+import type { Car } from "../../lib/rental-api";
+import Icon from "../Icon/Icon";
+import styles from "./CarCard.module.css";
+
+function formatPrice(price: number | string) {
+  return Number(price).toLocaleString("en-US");
+}
+
+export default function CarCard({
+  car,
+  priority,
+}: {
+  car: Car;
+  priority?: boolean;
+}) {
+  return (
+    <article className={styles.card}>
+      <div className={styles.cardImage}>
+        <Image
+          src={car.img}
+          alt={`${car.brand} ${car.model}`}
+          fill
+          priority={priority}
+          sizes="(min-width: 1200px) 244px, (min-width: 700px) 40vw, 90vw"
+        />
+      </div>
+      <div className={styles.cardContent}>
+        <div className={styles.cardTitle}>
+          <h2>
+            {car.brand} <span>{car.model}</span>, {car.year}
+          </h2>
+          <p>${formatPrice(car.rentalPrice)}</p>
+        </div>
+        <div className={styles.metadata}>
+          <span>{car.location.city}</span>
+          <Icon name="metadata-divider" width={1} height={16} />
+          <span>{car.location.country}</span>
+          <Icon name="metadata-divider" width={1} height={16} />
+          <span className={styles.company}>{car.rentalCompany}</span>
+        </div>
+        <div className={styles.metadata}>
+          <span>{car.type}</span>
+          <Icon name="metadata-divider" width={1} height={16} />
+          <span>{car.mileage.toLocaleString("en-US")} km</span>
+        </div>
+      </div>
+      <a
+        className={styles.readMore}
+        href={`/catalog/${car.id}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Read more
+      </a>
+    </article>
+  );
+}

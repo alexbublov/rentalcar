@@ -1,0 +1,60 @@
+.loadingOverlay {
+  position: absolute;
+  z-index: 10;
+  top: 197px;
+  right: 0;
+  left: 0;
+  display: grid;
+  height: 1531px;
+  justify-items: center;
+  align-content: start;
+  padding: 465px 16px 0;
+  background: rgb(245 245 245 / 89%);
+}
+
+.loadingDialog {
+  display: flex;
+  width: min(100%, 543px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 48px 96px;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+}
+
+.loadingMessage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.loadingMessage p {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.loadingMessage .loadingTitle {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+@media (max-height: 1000px) {
+  .loadingOverlay {
+    position: fixed;
+    inset: 265px 0 0;
+    height: auto;
+    align-content: center;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .loadingDialog {
+    padding: 40px 24px;
+  }
+}

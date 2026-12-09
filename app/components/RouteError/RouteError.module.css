@@ -1,0 +1,44 @@
+.main {
+  display: grid;
+  min-height: calc(100vh - 72px);
+  padding: 80px 24px;
+  place-items: start center;
+}
+
+.card {
+  display: grid;
+  width: min(100%, 560px);
+  gap: 16px;
+  padding: 32px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgb(16 24 40 / 8%);
+}
+
+.card h1 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.card p {
+  color: var(--color-muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.card button {
+  width: fit-content;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  background: var(--color-accent);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.card button:hover {
+  background: #008fb3;
+}
