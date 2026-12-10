@@ -1,15 +1,16 @@
 .loadingOverlay {
   position: absolute;
-  z-index: 10;
-  top: 197px;
-  right: 0;
-  left: 0;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
   display: grid;
-  height: 1531px;
+  width: 100vw;
   justify-items: center;
   align-content: start;
-  padding: 465px 16px 0;
+  padding: min(465px, max(0px, calc(100vh - 569px))) 16px 16px;
   background: rgb(245 245 245 / 89%);
+  transform: translateX(-50%);
 }
 
 .loadingDialog {
@@ -43,18 +44,14 @@
   line-height: 32px;
 }
 
-@media (max-height: 1000px) {
-  .loadingOverlay {
-    position: fixed;
-    inset: 265px 0 0;
-    height: auto;
-    align-content: center;
-    padding-top: 0;
-  }
-}
-
 @media (max-width: 520px) {
   .loadingDialog {
     padding: 40px 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .loadingOverlay {
+    padding-top: 32px;
   }
 }

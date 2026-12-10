@@ -67,7 +67,7 @@
   height: 88px;
   min-height: 88px;
   padding: 12px 52px 12px 20px;
-  resize: vertical;
+  resize: none;
 }
 
 .bookingForm input::placeholder,

@@ -17,11 +17,11 @@ export default function CatalogClient({
   const isLoadingResults =
     catalog.carsQuery.isPending ||
     (catalog.carsQuery.isFetching &&
-      !catalog.carsQuery.isFetchingNextPage &&
       !catalog.carsQuery.isError);
+  const isEmptyLoading = isLoadingResults && catalog.cars.length === 0;
 
   return (
-    <main className={styles.page} aria-busy={isLoadingResults}>
+    <main className={styles.page}>
       <CarFilters
         activeFilters={catalog.activeFilters}
         filterOptions={catalog.filterOptions.data}
@@ -45,13 +45,23 @@ export default function CatalogClient({
         <CatalogEmptyState onReset={catalog.clearFilters} />
       ) : (
         <section className={styles.results} aria-label="Available cars">
-          {catalog.cars.length > 0 && (
-            <div className={styles.grid}>
-              {catalog.cars.map((car, index) => (
-                <CarCard key={car.id} car={car} priority={index === 0} />
-              ))}
-            </div>
-          )}
+          <div
+            className={
+              isEmptyLoading
+                ? `${styles.listArea} ${styles.emptyLoadingArea}`
+                : styles.listArea
+            }
+            aria-busy={isLoadingResults}
+          >
+            {catalog.cars.length > 0 && (
+              <div className={styles.grid}>
+                {catalog.cars.map((car, index) => (
+                  <CarCard key={car.id} car={car} priority={index === 0} />
+                ))}
+              </div>
+            )}
+            {isLoadingResults && <LoadingOverlay />}
+          </div>
           {!catalog.carsQuery.isPlaceholderData &&
             catalog.carsQuery.hasNextPage && (
               <button
@@ -76,7 +86,6 @@ export default function CatalogClient({
           )}
         </section>
       )}
-      {isLoadingResults && <LoadingOverlay />}
     </main>
   );
 }

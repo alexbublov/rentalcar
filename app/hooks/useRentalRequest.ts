@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 import {
   createBookingRequest,
   type BookingRequest,
@@ -12,34 +12,41 @@ export type BookingFeedback = {
 };
 
 export function useRentalRequest(carId: string) {
-  const [feedback, setFeedback] = useState<BookingFeedback | null>(null);
-
-  function clearFeedback() {
-    setFeedback(null);
-  }
-
-  async function submitRequest(values: BookingRequest) {
-    setFeedback(null);
-
-    try {
-      await createBookingRequest(carId, {
+  const bookingMutation = useMutation({
+    mutationFn: (values: BookingRequest) =>
+      createBookingRequest(carId, {
         name: values.name.trim(),
         email: values.email.trim(),
         comment: values.comment.trim(),
-      });
-      setFeedback({
+      }),
+  });
+
+  const feedback: BookingFeedback | null = bookingMutation.isSuccess
+    ? {
         type: "success",
         message: "Your rental request was sent successfully.",
-      });
+      }
+    : bookingMutation.isError
+      ? {
+          type: "error",
+          message:
+            bookingMutation.error instanceof Error
+              ? bookingMutation.error.message
+              : "Unable to send your rental request.",
+        }
+      : null;
+
+  function clearFeedback() {
+    if (!bookingMutation.isPending) {
+      bookingMutation.reset();
+    }
+  }
+
+  async function submitRequest(values: BookingRequest): Promise<boolean> {
+    try {
+      await bookingMutation.mutateAsync(values);
       return true;
-    } catch (error) {
-      setFeedback({
-        type: "error",
-        message:
-          error instanceof Error
-            ? error.message
-            : "Unable to send your rental request.",
-      });
+    } catch {
       return false;
     }
   }

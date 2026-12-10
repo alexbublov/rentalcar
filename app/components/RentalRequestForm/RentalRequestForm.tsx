@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import { ErrorMessage, Field, Form, Formik } from "formik";
-import { useId } from "react";
-import * as yup from "yup";
-import type { BookingRequest } from "../../lib/rental-api";
-import type { BookingFeedback } from "../../hooks/useRentalRequest";
-import Icon from "../Icon/Icon";
-import styles from "./RentalRequestForm.module.css";
+import { ErrorMessage, Field, Form, Formik, type FormikHelpers } from 'formik';
+import { useId } from 'react';
+import * as yup from 'yup';
+import type { BookingRequest } from '../../lib/rental-api';
+import type { BookingFeedback } from '../../hooks/useRentalRequest';
+import Icon from '../Icon/Icon';
+import styles from './RentalRequestForm.module.css';
 
 type RentalRequestFormProps = {
   feedback: BookingFeedback | null;
@@ -15,23 +15,23 @@ type RentalRequestFormProps = {
 };
 
 const initialValues: BookingRequest = {
-  name: "",
-  email: "",
-  comment: "",
+  name: '',
+  email: '',
+  comment: '',
 };
 
 const validationSchema = yup.object({
   name: yup
     .string()
     .trim()
-    .matches(/\p{L}/u, "Please enter your name.")
-    .required("Please enter your name."),
+    .matches(/\p{L}/u, 'Please enter your name.')
+    .required('Please enter your name.'),
   email: yup
     .string()
     .trim()
-    .email("Please enter a valid email address.")
-    .required("Please enter your email."),
-  comment: yup.string().trim().required("Comment is required."),
+    .email('Please enter a valid email address.')
+    .required('Please enter your email.'),
+  comment: yup.string().trim().required('Comment is required.'),
 });
 
 type FieldErrorProps = {
@@ -62,6 +62,15 @@ export default function RentalRequestForm({
 }: RentalRequestFormProps) {
   const fieldId = useId();
 
+  async function handleSubmit(
+    values: BookingRequest,
+    { resetForm }: FormikHelpers<BookingRequest>
+  ) {
+    if (await onSubmit(values)) {
+      resetForm();
+    }
+  }
+
   return (
     <section className={styles.formCard}>
       <div className={styles.formHeading}>
@@ -71,11 +80,7 @@ export default function RentalRequestForm({
       <Formik
         initialValues={initialValues}
         validationSchema={validationSchema}
-        onSubmit={async (values, { resetForm }) => {
-          if (await onSubmit(values)) {
-            resetForm();
-          }
-        }}
+        onSubmit={handleSubmit}
       >
         {({ errors, touched, isSubmitting }) => {
           const nameError = touched.name ? errors.name : undefined;
@@ -89,7 +94,7 @@ export default function RentalRequestForm({
               noValidate
             >
               <label
-                className={`${styles.field} ${nameError ? styles.fieldWithError : ""}`}
+                className={`${styles.field} ${nameError ? styles.fieldWithError : ''}`}
               >
                 <span className={styles.visuallyHidden}>Name</span>
                 <Field
@@ -98,7 +103,7 @@ export default function RentalRequestForm({
                   autoComplete="name"
                   name="name"
                   type="text"
-                  placeholder={nameError ? " " : "Name*"}
+                  placeholder={nameError ? ' ' : 'Name*'}
                   aria-required="true"
                   aria-invalid={Boolean(nameError)}
                   aria-describedby={
@@ -109,7 +114,7 @@ export default function RentalRequestForm({
                   Name*
                 </span>
                 <ErrorMessage name="name">
-                  {(message) => (
+                  {message => (
                     <FieldError
                       id={`${fieldId}-name-error`}
                       message={message}
@@ -118,7 +123,7 @@ export default function RentalRequestForm({
                 </ErrorMessage>
               </label>
               <label
-                className={`${styles.field} ${emailError ? styles.fieldWithError : ""}`}
+                className={`${styles.field} ${emailError ? styles.fieldWithError : ''}`}
               >
                 <span className={styles.visuallyHidden}>Email</span>
                 <Field
@@ -127,7 +132,7 @@ export default function RentalRequestForm({
                   autoComplete="email"
                   name="email"
                   type="email"
-                  placeholder={emailError ? " " : "Email*"}
+                  placeholder={emailError ? ' ' : 'Email*'}
                   aria-required="true"
                   aria-invalid={Boolean(emailError)}
                   aria-describedby={
@@ -138,7 +143,7 @@ export default function RentalRequestForm({
                   Email*
                 </span>
                 <ErrorMessage name="email">
-                  {(message) => (
+                  {message => (
                     <FieldError
                       id={`${fieldId}-email-error`}
                       message={message}
@@ -147,17 +152,15 @@ export default function RentalRequestForm({
                 </ErrorMessage>
               </label>
               <label
-                className={`${styles.field} ${commentError ? styles.fieldWithError : ""}`}
+                className={`${styles.field} ${commentError ? styles.fieldWithError : ''}`}
               >
                 <span className={styles.visuallyHidden}>Comment</span>
                 <Field
                   as="textarea"
                   id={`${fieldId}-comment`}
-                  className={
-                    commentError ? styles.invalidControl : undefined
-                  }
+                  className={commentError ? styles.invalidControl : undefined}
                   name="comment"
-                  placeholder={commentError ? " " : "Comment"}
+                  placeholder={commentError ? ' ' : 'Comment'}
                   rows={3}
                   aria-required="true"
                   aria-invalid={Boolean(commentError)}
@@ -169,7 +172,7 @@ export default function RentalRequestForm({
                   Comment
                 </span>
                 <ErrorMessage name="comment">
-                  {(message) => (
+                  {message => (
                     <FieldError
                       id={`${fieldId}-comment-error`}
                       message={message}
@@ -178,7 +181,7 @@ export default function RentalRequestForm({
                 </ErrorMessage>
               </label>
               <button type="submit" disabled={isSubmitting}>
-                {isSubmitting ? "Sending..." : "Send"}
+                {isSubmitting ? 'Sending...' : 'Send'}
               </button>
             </Form>
           );
@@ -187,11 +190,11 @@ export default function RentalRequestForm({
       {feedback && (
         <p
           className={
-            feedback.type === "success"
+            feedback.type === 'success'
               ? styles.successMessage
               : styles.errorMessage
           }
-          role={feedback.type === "success" ? "status" : "alert"}
+          role={feedback.type === 'success' ? 'status' : 'alert'}
         >
           {feedback.message}
         </p>

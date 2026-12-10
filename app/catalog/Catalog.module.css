@@ -6,7 +6,16 @@
 
 .results {
   width: min(100%, 1200px);
-  margin: 60px auto 0;
+  margin: 17px auto 0;
+}
+
+.listArea {
+  position: relative;
+  padding-top: 43px;
+}
+
+.emptyLoadingArea {
+  min-height: 1531px;
 }
 
 .grid {
@@ -63,6 +72,14 @@
 
   .results {
     margin-top: 40px;
+  }
+
+  .listArea {
+    padding-top: 0;
+  }
+
+  .emptyLoadingArea {
+    min-height: 100vh;
   }
 
   .grid {
