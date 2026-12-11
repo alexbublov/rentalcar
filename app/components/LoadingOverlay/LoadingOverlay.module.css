@@ -1,16 +1,21 @@
 .loadingOverlay {
-  position: absolute;
+  position: fixed;
   z-index: 1;
-  top: 0;
-  bottom: 0;
-  left: 50%;
   display: grid;
-  width: 100vw;
-  justify-items: center;
-  align-content: start;
-  padding: min(465px, max(0px, calc(100vh - 569px))) 16px 16px;
+  place-items: center;
+  padding: 16px;
   background: rgb(245 245 245 / 89%);
-  transform: translateX(-50%);
+  visibility: hidden;
+}
+
+.spinner {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .loadingDialog {
@@ -50,8 +55,8 @@
   }
 }
 
-@media (max-width: 760px) {
-  .loadingOverlay {
-    padding-top: 32px;
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
   }
 }

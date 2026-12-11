@@ -119,7 +119,6 @@
   min-width: 0;
   padding: 0;
   border: 0;
-  border-radius: 4px;
   background: transparent;
   color: var(--color-muted);
   cursor: pointer;
@@ -128,11 +127,14 @@
   font-weight: 500;
   line-height: 20px;
   text-align: left;
+  transition: color 160ms ease;
 }
 
 .selectOption:hover,
+.selectOption[aria-selected="true"],
 .selectOption:focus-visible {
-  background: var(--color-badge);
+  color: var(--color-main);
+  background: transparent;
   outline: none;
 }
 

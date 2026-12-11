@@ -35,12 +35,12 @@ export default async function CatalogPage() {
       initialPageParam: 1,
       getNextPageParam: lastPage =>
         lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,
-      staleTime: 30_000,
+      staleTime: 30000,
     }),
     queryClient.fetchQuery({
       queryKey: ['car-filter-options'],
       queryFn: getCarFilterOptions,
-      staleTime: 5 * 60_000,
+      staleTime: 5 * 60000,
     }),
   ]);
 

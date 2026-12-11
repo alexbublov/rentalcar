@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Car } from "../../lib/rental-api";
 import Icon from "../Icon/Icon";
 import styles from "./CarCard.module.css";
@@ -45,14 +46,12 @@ export default function CarCard({
           <span>{car.mileage.toLocaleString("en-US")} km</span>
         </div>
       </div>
-      <a
+      <Link
         className={styles.readMore}
         href={`/catalog/${car.id}`}
-        target="_blank"
-        rel="noopener noreferrer"
       >
         Read more
-      </a>
+      </Link>
     </article>
   );
 }

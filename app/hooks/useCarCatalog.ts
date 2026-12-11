@@ -1,36 +1,36 @@
-"use client";
+'use client';
 
 import {
   keepPreviousData,
   useInfiniteQuery,
   useQuery,
-} from "@tanstack/react-query";
-import { useState } from "react";
+} from '@tanstack/react-query';
+import { useState } from 'react';
 import {
   getCarFilterOptions,
   getCars,
   type CarFilters,
-} from "../lib/rental-api";
+} from '../lib/rental-api';
 
 export function useCarCatalog(initialFilters: CarFilters) {
   const [activeFilters, setActiveFilters] =
     useState<CarFilters>(initialFilters);
 
   const filterOptions = useQuery({
-    queryKey: ["car-filter-options"],
+    queryKey: ['car-filter-options'],
     queryFn: getCarFilterOptions,
     staleTime: 5 * 60_000,
   });
   const carsQuery = useInfiniteQuery({
-    queryKey: ["cars", activeFilters],
+    queryKey: ['cars', activeFilters],
     queryFn: ({ pageParam }) => getCars(activeFilters, pageParam),
     initialPageParam: 1,
-    getNextPageParam: (lastPage) =>
+    getNextPageParam: lastPage =>
       lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,
-    staleTime: 30_000,
+    staleTime: 30000,
     placeholderData: keepPreviousData,
   });
-  const cars = carsQuery.data?.pages.flatMap((page) => page.cars) ?? [];
+  const cars = carsQuery.data?.pages.flatMap(page => page.cars) ?? [];
   const priceRange = filterOptions.data?.price;
   const priceOptions: number[] = [];
 
