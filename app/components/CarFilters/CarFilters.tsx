@@ -1,12 +1,34 @@
 "use client";
 
-import { useRef, type FormEvent } from "react";
+import {
+  useId,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+} from "react";
 import type {
   CarFilterOptions,
   CarFilters as CarFiltersValues,
 } from "../../lib/rental-api";
 import Icon from "../Icon/Icon";
 import styles from "./CarFilters.module.css";
+
+type SelectOption = {
+  label: string;
+  selectedLabel?: string;
+  value: string;
+};
+
+type FilterSelectProps = {
+  disabled: boolean;
+  label: string;
+  name: "brand" | "price";
+  onChange: (value: string) => void;
+  options: SelectOption[];
+  placeholder: string;
+  value: string;
+};
 
 type CarFiltersProps = {
   activeFilters: CarFiltersValues;
@@ -22,6 +44,100 @@ function getFormValue(formData: FormData, name: keyof CarFiltersValues) {
   return typeof value === "string" ? value.trim() : "";
 }
 
+function FilterSelect({
+  disabled,
+  label,
+  name,
+  onChange,
+  options,
+  placeholder,
+  value,
+}: FilterSelectProps) {
+  const id = useId();
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+  const summaryRef = useRef<HTMLElement>(null);
+  const selectedOption = options.find((option) => option.value === value);
+  const menuClass =
+    name === "brand" ? styles.brandOptions : styles.priceOptions;
+
+  function handleKeyDown(event: KeyboardEvent<HTMLDetailsElement>) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      if (detailsRef.current) detailsRef.current.open = false;
+      summaryRef.current?.focus();
+    }
+  }
+
+  return (
+    <div className={styles.filterField}>
+      <span id={`${id}-label`}>{label}</span>
+      <div className={styles.selectWrap}>
+        <input type="hidden" name={name} value={value} />
+        <details
+          ref={detailsRef}
+          className={styles.selectDetails}
+          onBlur={(event) => {
+            const nextTarget = event.relatedTarget;
+            if (
+              !(nextTarget instanceof Node) ||
+              !event.currentTarget.contains(nextTarget)
+            ) {
+              event.currentTarget.open = false;
+            }
+          }}
+          onKeyDown={handleKeyDown}
+        >
+          <summary
+            ref={summaryRef}
+            className={`${styles.selectControl} ${disabled ? styles.selectDisabled : ""}`}
+            aria-labelledby={`${id}-label ${id}-value`}
+            aria-haspopup="listbox"
+            aria-controls={`${id}-options`}
+            onClick={(event) => {
+              if (disabled) event.preventDefault();
+            }}
+          >
+            <span id={`${id}-value`}>
+              {selectedOption?.selectedLabel ??
+                selectedOption?.label ??
+                placeholder}
+            </span>
+            <Icon
+              name="chevron-down"
+              width={16}
+              height={16}
+              className={styles.selectIcon}
+            />
+          </summary>
+          <div
+            id={`${id}-options`}
+            className={`${styles.selectOptions} ${menuClass}`}
+            role="listbox"
+            aria-labelledby={`${id}-label`}
+          >
+            {options.map((option) => (
+              <button
+                key={option.value}
+                className={styles.selectOption}
+                type="button"
+                role="option"
+                aria-selected={option.value === value}
+                onClick={() => {
+                  onChange(option.value);
+                  if (detailsRef.current) detailsRef.current.open = false;
+                  summaryRef.current?.focus();
+                }}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </details>
+      </div>
+    </div>
+  );
+}
+
 export default function CarFilters({
   activeFilters,
   filterOptions,
@@ -31,6 +147,9 @@ export default function CarFilters({
   priceOptions,
 }: CarFiltersProps) {
   const formRef = useRef<HTMLFormElement>(null);
+  const [brand, setBrand] = useState(activeFilters.brand);
+  const [price, setPrice] = useState(activeFilters.price);
+
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -46,6 +165,8 @@ export default function CarFilters({
 
   function handleClear() {
     formRef.current?.reset();
+    setBrand("");
+    setPrice("");
     onClear();
   }
 
@@ -56,52 +177,33 @@ export default function CarFilters({
         className={styles.filters}
         onSubmit={handleSubmit}
       >
-        <label className={styles.filterField}>
-          <span>Car brand</span>
-          <div className={styles.selectWrap}>
-            <select
-              name="brand"
-              defaultValue={activeFilters.brand}
-              disabled={!filterOptions}
-            >
-              <option value="">Choose a brand</option>
-              {filterOptions?.brands.map((brand) => (
-                <option key={brand} value={brand}>
-                  {brand}
-                </option>
-              ))}
-            </select>
-            <Icon
-              name="chevron-down"
-              width={16}
-              height={16}
-              className={styles.selectIcon}
-            />
-          </div>
-        </label>
-        <label className={styles.filterField}>
-          <span>Price/ 1 hour</span>
-          <div className={styles.selectWrap}>
-            <select
-              name="price"
-              defaultValue={activeFilters.price}
-              disabled={!filterOptions}
-            >
-              <option value="">Choose a price</option>
-              {priceOptions.map((price) => (
-                <option key={price} value={price}>
-                  ${price}
-                </option>
-              ))}
-            </select>
-            <Icon
-              name="chevron-down"
-              width={16}
-              height={16}
-              className={styles.selectIcon}
-            />
-          </div>
-        </label>
+        <FilterSelect
+          disabled={!filterOptions}
+          label="Car brand"
+          name="brand"
+          onChange={setBrand}
+          options={
+            filterOptions?.brands.map((brand) => ({
+              label: brand,
+              value: brand,
+            })) ?? []
+          }
+          placeholder="Choose a brand"
+          value={brand}
+        />
+        <FilterSelect
+          disabled={!filterOptions}
+          label="Price/ 1 hour"
+          name="price"
+          onChange={setPrice}
+          options={priceOptions.map((price) => ({
+            label: String(price),
+            selectedLabel: `To $${price}`,
+            value: String(price),
+          }))}
+          placeholder="Choose a price"
+          value={price}
+        />
         <div
           className={styles.filterField}
           role="group"
