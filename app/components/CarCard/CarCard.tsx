@@ -9,10 +9,10 @@ function formatPrice(price: number | string) {
 
 export default function CarCard({
   car,
-  priority,
+  preload,
 }: {
   car: Car;
-  priority?: boolean;
+  preload?: boolean;
 }) {
   return (
     <article className={styles.card}>
@@ -21,8 +21,8 @@ export default function CarCard({
           src={car.img}
           alt={`${car.brand} ${car.model}`}
           fill
-          priority={priority}
-          sizes="(min-width: 1200px) 244px, (min-width: 700px) 40vw, 90vw"
+          preload={preload}
+          sizes="(min-width: 1248px) 244px, (min-width: 1101px) calc(25vw - 68px), (min-width: 761px) calc(33.333vw - 69.333px), (min-width: 521px) calc(50vw - 48px), calc(100vw - 56px)"
         />
       </div>
       <div className={styles.cardContent}>

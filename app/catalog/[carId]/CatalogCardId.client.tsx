@@ -19,8 +19,8 @@ export default function CarDetailsClient({ car }: { car: Car }) {
               src={car.img}
               alt={`${car.brand} ${car.model}`}
               fill
-              priority
-              sizes="(min-width: 1200px) 640px, 90vw"
+              preload
+              sizes="(min-width: 1248px) 640px, (min-width: 1101px) calc(100vw - 608px), (min-width: 761px) calc(52.63vw - 42px), calc(100vw - 32px)"
             />
           </div>
           <RentalRequestForm

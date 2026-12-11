@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import {
   dehydrate,
   HydrationBoundary,
@@ -11,6 +12,11 @@ import {
 } from '../lib/rental-api';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Car catalog',
+  description: 'Browse rental cars and filter by brand, price, and mileage.',
+};
 
 const initialFilters: CarFilters = {
   brand: '',

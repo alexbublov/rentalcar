@@ -9,7 +9,7 @@ export default function Home() {
         src="/images/home-hero.webp"
         alt=""
         fill
-        priority
+        preload
         sizes="100vw"
         className={styles.heroImage}
       />

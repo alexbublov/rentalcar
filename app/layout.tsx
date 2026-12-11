@@ -11,7 +11,10 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "RentalCar | Find your next ride",
+  title: {
+    default: "RentalCar | Find your next ride",
+    template: "%s | RentalCar",
+  },
   description: "Find and book the right rental car for your next journey.",
 };
 

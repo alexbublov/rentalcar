@@ -56,7 +56,7 @@ export default function CatalogClient({
             {catalog.cars.length > 0 && (
               <div className={styles.grid}>
                 {catalog.cars.map((car, index) => (
-                  <CarCard key={car.id} car={car} priority={index === 0} />
+                  <CarCard key={car.id} car={car} preload={index === 0} />
                 ))}
               </div>
             )}
