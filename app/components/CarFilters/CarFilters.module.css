@@ -226,6 +226,7 @@
   font-weight: 500;
   line-height: 20px;
   text-align: center;
+  transition: color var(--transition-duration) ease;
 }
 
 .clearButton:hover {

@@ -37,6 +37,7 @@
   cursor: pointer;
   font: inherit;
   font-weight: 600;
+  transition: background-color var(--transition-duration) ease;
 }
 
 .card button:hover {
