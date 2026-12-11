@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RentalCar
 
-## Getting Started
+RentalCar is a car rental web application where users can browse available cars, filter the catalog, view vehicle details, and submit rental requests.
 
-First, run the development server:
+**Live demo:** [rentalcar-swart.vercel.app](https://rentalcar-swart.vercel.app/)
+
+## Features
+
+- Browse the car catalog and load more results.
+- Filter cars by brand, rental price, and mileage range.
+- View detailed information and photos for each car.
+- Submit a rental request with name, email, and a required comment.
+- Validate the rental form with Formik and Yup.
+- Fetch and cache catalog data with TanStack Query, including server-side prefetching and hydration.
+- Optimize images with Next.js Image and WebP assets.
+
+## Tech stack
+
+- Next.js App Router and TypeScript
+- React and CSS Modules
+- TanStack Query
+- Axios
+- Formik and Yup
+
+## Getting started
+
+### Prerequisites
+
+- Node.js and npm
+- Git
+
+### Install
+
+```bash
+git clone https://github.com/alexbublov/rentalcar.git
+cd rentalcar
+npm install
+```
+
+### Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser. The app uses the GoIT RentalCar API; no local API setup or environment variables are required.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build and run for production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+### Lint
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Author
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Oleksii Bublov**
 
-## Deploy on Vercel
+## API
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The application uses the [GoIT RentalCar API](https://car-rental-api.goit.study/api-docs/) to retrieve cars and filter options and to submit rental requests.
