@@ -30,7 +30,7 @@
 }
 
 .navigation a {
-  transition: color 160ms ease;
+  transition: color var(--transition-duration) ease;
 }
 
 .navigation a:hover,

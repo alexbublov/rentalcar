@@ -61,8 +61,8 @@
   font-weight: 600;
   line-height: 20px;
   transition:
-    background-color 160ms ease,
-    color 160ms ease;
+    background-color var(--transition-duration) ease,
+    color var(--transition-duration) ease;
 }
 
 .resetFilters:hover {

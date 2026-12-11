@@ -23,6 +23,7 @@ export default function CarCard({
           alt={`${car.brand} ${car.model}`}
           fill
           preload={preload}
+          quality={90}
           sizes="(min-width: 1248px) 244px, (min-width: 1101px) calc(25vw - 68px), (min-width: 761px) calc(33.333vw - 69.333px), (min-width: 521px) calc(50vw - 48px), calc(100vw - 56px)"
         />
       </div>

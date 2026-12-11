@@ -39,8 +39,8 @@
   font-size: 16px;
   font-weight: 500;
   transition:
-    background-color 160ms ease,
-    color 160ms ease;
+    background-color var(--transition-duration) ease,
+    color var(--transition-duration) ease;
 }
 
 .loadMore:hover:not(:disabled) {
